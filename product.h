@@ -1,0 +1,15 @@
+#ifndef PRODUCT_H
+#define PRODUCT_H
+
+struct Product {
+    int id;
+    char *name;
+    int quantity;
+    double price;
+    struct Product *next;
+};
+
+struct Product *create_product(int id, const char *name, int quantity, double price);
+void free_product(struct Product *product);
+
+#endif
