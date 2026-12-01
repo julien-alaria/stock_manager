@@ -27,3 +27,18 @@ void free_product(struct Product *product) {
         free(product);
     }
 }
+
+void append_product(struct Product **head, struct Product *new_product) {
+    if (new_product == NULL) {
+        return;
+    }
+    if (*head == NULL) {
+        *head = new_product;
+        return;
+    }
+    struct Product *current = *head;
+    while (current->next != NULL) {
+        current = current->next;
+    }
+    current->next = new_product;
+}

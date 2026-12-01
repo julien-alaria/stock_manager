@@ -11,5 +11,6 @@ struct Product {
 
 struct Product *create_product(int id, const char *name, int quantity, double price);
 void free_product(struct Product *product);
+void append_product(struct Product **head, struct Product *new_product);
 
 #endif
