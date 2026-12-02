@@ -12,11 +12,14 @@ int main(void) {
         struct Product *p = create_product(i+1, names[i], quantity[i], price[i]);
         if (p == NULL) {
             printf("Malloc failed\n");
+            free_products(head);
             return 1;
         }
         append_product(&head, p);
-        printf("%d %s %d %.2f\n", p->id, p->name, p->quantity, p->price);
-        free_product(p);
     }
+
+    print_products(head);
+
+    free_products(head);
     return 0;
 }

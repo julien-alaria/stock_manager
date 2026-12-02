@@ -42,3 +42,24 @@ void append_product(struct Product **head, struct Product *new_product) {
     }
     current->next = new_product;
 }
+
+void print_products(const struct Product *head) {
+    const struct Product *current = head;
+    if (head == NULL) {
+        printf("Products list is empty\n");
+        return;
+    }
+    while (current != NULL) {
+        printf("%d %s %d %.2f\n", current->id, current->name, current->quantity, current->price);
+        current = current->next;
+    }
+}
+
+void free_products(struct Product *head) {
+    struct Product *current = head;
+    while (current != NULL) {
+        struct Product *next = current->next;
+        free_product(current);
+        current = next;
+    }
+}
