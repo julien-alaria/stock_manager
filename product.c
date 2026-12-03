@@ -63,3 +63,33 @@ void free_products(struct Product *head) {
         current = next;
     }
 }
+
+struct Product *find_product(struct Product *head, int id) {
+    struct Product *current = head;
+    while (current != NULL) {
+        if (current->id == id) {
+            return current;
+        }
+    }
+    return NULL;
+}
+
+int delete_product(struct Product **head, int id) {
+    struct Product *previous = NULL;
+    struct Product *current = *head;
+
+    while (current != NULL) {
+        if (current->id == id) {
+            if (previous == NULL) {
+                *head = current->next;
+            } else {
+                previous->next = current->next;
+            }
+            free_product(current);
+            return 0;
+        }
+        previous = current;
+        current = current->next;
+    }
+    return -1;
+}

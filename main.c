@@ -18,6 +18,21 @@ int main(void) {
         append_product(&head, p);
     }
 
+    struct Product *found = find_product(head, 1);
+    if (found != NULL) {
+        printf("%s\n", found->name);
+    } else {
+        printf("Product not found\n");
+    }
+
+    print_products(head);
+
+    if (delete_product(&head, 2) == 0) {
+        printf("Product 2 Deleted\n");
+    } else {
+        printf("Delete failed\n");
+    }
+
     print_products(head);
 
     free_products(head);
