@@ -70,6 +70,7 @@ struct Product *find_product(struct Product *head, int id) {
         if (current->id == id) {
             return current;
         }
+        current = current->next;
     }
     return NULL;
 }

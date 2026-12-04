@@ -18,7 +18,7 @@ int main(void) {
         append_product(&head, p);
     }
 
-    struct Product *found = find_product(head, 1);
+    struct Product *found = find_product(head, 3);
     if (found != NULL) {
         printf("%s\n", found->name);
     } else {
@@ -27,8 +27,27 @@ int main(void) {
 
     print_products(head);
 
+    found = find_product(head, 99);
+    if (found != NULL) {
+        printf("%s\n", found->name);
+    } else {
+        printf("Product not found\n");
+    }
+
     if (delete_product(&head, 2) == 0) {
         printf("Product 2 Deleted\n");
+    } else {
+        printf("Delete failed\n");
+    }
+
+    if (delete_product(&head, 1) == 0) {
+        printf("Product 1 Deleted\n");
+    } else {
+        printf("Delete failed\n");
+    }
+
+    if (delete_product(&head, 7) == 0) {
+        printf("Product 7 Deleted\n");
     } else {
         printf("Delete failed\n");
     }
