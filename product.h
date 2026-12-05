@@ -16,5 +16,8 @@ void print_products(const struct Product *head);
 void free_products(struct Product *head);
 struct Product *find_product(struct Product *head, int id);
 int delete_product(struct Product **head, int id);
+int count_products(const struct Product *head);
+int save_products(const struct Product *head, const char *filename);
+struct Product *load_products(const char *filename);
 
 #endif

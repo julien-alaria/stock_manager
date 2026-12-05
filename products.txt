@@ -1,0 +1,6 @@
+1 1 1.50
+Product1
+2 2 2.50
+Product2
+3 3 3.50
+Product3

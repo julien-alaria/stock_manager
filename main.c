@@ -34,6 +34,19 @@ int main(void) {
         printf("Product not found\n");
     }
 
+    if (save_products(head, "products.txt") == 0) {
+        printf("Saved\n");
+    } else {
+        printf("Save failed\n");
+    }
+
+    struct Product *loaded = load_products("products.txt");
+    if (loaded == NULL) {
+        printf("Load failed or file empty\n");
+    }
+
+    print_products(head);
+
     if (delete_product(&head, 2) == 0) {
         printf("Product 2 Deleted\n");
     } else {

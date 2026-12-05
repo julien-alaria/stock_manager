@@ -94,3 +94,55 @@ int delete_product(struct Product **head, int id) {
     }
     return -1;
 }
+
+int count_products(const struct Product *head) {
+    int count = 0;
+    const struct Product *current = head;
+    while (current != NULL) {
+        count++;
+        current = current->next;
+    }
+    return count;
+}
+
+int save_products(const struct Product *head, const char *filename) {
+    FILE *f = fopen(filename, "w");
+    if (f == NULL) {
+        return -1;
+    }
+    const struct Product *current = head;
+    while (current != NULL) {
+        fprintf(f, "%d %d %.2f\n%s\n", current->id, current->quantity, current->price,  current->name);
+        current = current->next;
+    }
+    fclose(f);
+    return 0;
+}
+
+struct Product *load_products(const char *filename) {
+    FILE *f = fopen(filename, "r");
+    if (f == NULL) {
+        return NULL;
+    }
+    struct Product *head = NULL;
+    int id;
+    char name[50];
+    int quantity;
+    double price;
+    while(fscanf(f, "%d %d %lf", &id, &quantity, &price) == 3) {
+        fgetc(f);
+        if(fgets(name, sizeof(name), f) == NULL) {
+            break;
+        }
+        name[strcspn(name, "\n")] = '\0';
+        struct Product *p = create_product(id, name, quantity, price);
+        if (p == NULL) {
+            free_products(head);
+            fclose(f);
+            return NULL;
+        }
+        append_product(&head, p);
+    }
+    fclose(f);
+    return head;
+}
