@@ -2,71 +2,47 @@
 #include <string.h>
 #include "product.h"
 
+static void empty_buffer(void) {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF) {
+    }
+}
+
+static int read_int(const char *prompt, int *out) {
+    char line[64];
+    printf("%s", prompt);
+    if (fgets(line, sizeof(line), stdin) == NULL) {
+        return -1;
+    }
+    if (strchr(line, '\n') == NULL) {
+        empty_buffer();
+    }
+    if (sscanf(line, "%d", out) != 1) {
+        printf("Invalid input\n");
+        return -1;
+    }
+    return 0;
+}
+
+static int read_string(const char *prompt, char *out, size_t size) {
+    printf("%s", prompt);
+    if (fgets(out, (int)size, stdin) == NULL) {
+        return -1;
+    }
+    if (strchr(out, '\n') == NULL) {
+        empty_buffer();
+    }
+    out[strcspn(out, "\n")] = '\0';
+    if (out[0] == '\0') {
+        printf("Invalid input\n");
+        return -1;
+    }
+    return 0;
+}
+
 int main(void) {
     struct Product *head = NULL;
-    const char *names[3] = {"Product1", "Product2", "Product3"};
-    int quantity[3] = {1, 2, 3};
-    double price[3] = {1.5, 2.5, 3.5};
+    int choice;
 
-    for (int i = 0; i < 3; i++) {
-        struct Product *p = create_product(i+1, names[i], quantity[i], price[i]);
-        if (p == NULL) {
-            printf("Malloc failed\n");
-            free_products(head);
-            return 1;
-        }
-        append_product(&head, p);
-    }
-
-    struct Product *found = find_product(head, 3);
-    if (found != NULL) {
-        printf("%s\n", found->name);
-    } else {
-        printf("Product not found\n");
-    }
-
-    print_products(head);
-
-    found = find_product(head, 99);
-    if (found != NULL) {
-        printf("%s\n", found->name);
-    } else {
-        printf("Product not found\n");
-    }
-
-    if (save_products(head, "products.txt") == 0) {
-        printf("Saved\n");
-    } else {
-        printf("Save failed\n");
-    }
-
-    struct Product *loaded = load_products("products.txt");
-    if (loaded == NULL) {
-        printf("Load failed or file empty\n");
-    }
-
-    print_products(head);
-
-    if (delete_product(&head, 2) == 0) {
-        printf("Product 2 Deleted\n");
-    } else {
-        printf("Delete failed\n");
-    }
-
-    if (delete_product(&head, 1) == 0) {
-        printf("Product 1 Deleted\n");
-    } else {
-        printf("Delete failed\n");
-    }
-
-    if (delete_product(&head, 7) == 0) {
-        printf("Product 7 Deleted\n");
-    } else {
-        printf("Delete failed\n");
-    }
-
-    print_products(head);
-
-    free_products(head);
-    return 0;
+    do {} while ();
 }
