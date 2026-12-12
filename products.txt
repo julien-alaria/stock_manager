@@ -4,3 +4,5 @@ Product1
 Product2
 3 3 3.50
 Product3
+4 4 44.00
+Product4TEST

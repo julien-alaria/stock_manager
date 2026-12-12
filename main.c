@@ -24,6 +24,22 @@ static int read_int(const char *prompt, int *out) {
     return 0;
 }
 
+static int read_double(const char *prompt, double *out) {
+    char line[64];
+    printf("%s", prompt);
+    if (fgets(line, sizeof(line), stdin) == NULL) {
+        return -1;
+    }
+    if (strchr(line, '\n') == NULL) {
+        empty_buffer();
+    }
+    if (sscanf(line, "%lf", out) != 1) {
+        printf("Invalid input\n");
+        return -1;
+    }
+    return 0;
+}
+
 static int read_string(const char *prompt, char *out, size_t size) {
     printf("%s", prompt);
     if (fgets(out, (int)size, stdin) == NULL) {
@@ -59,8 +75,8 @@ int main(void) {
         switch (choice) {
             case 1: {
                 int id;
-                float quantity;
-                float price;
+                int quantity;
+                double price;
                 char name[50];
 
                 if (read_int("Id : ", &id) != 0) {
@@ -72,11 +88,12 @@ int main(void) {
                 if (read_int("Quantity : ", &quantity) != 0) {
                     break;
                 }
-                if (read_int("Price : ", &price) != 0) {
+                if (read_double("Price : ", &price) != 0) {
                     break;
                 }
                 if (find_product(head, id) != NULL) {
                     printf("Id already exists\n");
+                    break;
                 }
                 struct Product *p = create_product(id, name, quantity, price);
                 if (p == NULL) {
@@ -99,7 +116,7 @@ int main(void) {
                     printf("Product not found\n");
                     break;
                 }
-                printf("%d %s %.2f %.2f\n", found->id, found->name, found->quantity, found->price);
+                printf("%d %s %d %.2f\n", found->id, found->name, found->quantity, found->price);
                 break;
             }
             case 4: {
@@ -129,8 +146,18 @@ int main(void) {
                 }
                 free_products(head);
                 head = loaded;
+                printf("Loaded\n");
+                break;
             }
+
+            case 0:
+                break;
+            default:
+                printf("Invalid choice\n");
                
         }
-    } while ();
+    } while (choice != 0);
+
+    free_products(head);
+    return 0;
 }
